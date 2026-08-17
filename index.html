@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6 Thẻ Từ Vựng - B1 & B2</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #4a6fa5;
+            --primary-light: #6b8fc5;
+            --success: #38a169;
+            --error: #e53e3e;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 20px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #1a202c;
+        }
+
+        .fb-link {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .fb-link a {
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fb-link a:hover {
+            text-decoration: underline;
+        }
+        .fb-link svg {
+            width: 20px;
+            height: 20px;
+            fill: #1877f2;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 1.9rem;
+            color: #2d3748;
+            margin: 0 0 4px;
+        }
+        .subhead {
+            color: #4a5568;
+            margin-top: 0;
+            font-size: 1rem;
+        }
+        .level-badge {
+            color: #fff;
+            padding: 2px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .level-badge.b1 {
+            background: var(--success);
+        }
+        .level-badge.b2 {
+            background: #805ad5;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 6px 16px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 820px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .word-bank {
+            position: sticky;
+            top: 10px;
+            background: var(--card);
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            justify-content: center;
+            z-index: 100;
+            width: 100%;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(4px);
+            margin-bottom: 16px;
+        }
+        .word-bank-label {
+            width: 100%;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .word {
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: grab;
+            user-select: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, background 0.2s, opacity 0.2s;
+            box-shadow: 0 2px 6px rgba(74, 111, 165, 0.25);
+        }
+        .word:active {
+            cursor: grabbing;
+            transform: scale(0.94);
+        }
+        .word.used {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #a0aec0;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .score-board {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 16px 0 10px;
+            color: var(--primary);
+            background: var(--card);
+            padding: 10px 28px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+        .score-board span {
+            color: var(--success);
+        }
+
+        .quiz-container {
+            width: 100%;
+        }
+
+        .sentence {
+            background: var(--card);
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-left: 5px solid var(--primary-light);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            transition: border-color 0.3s;
+        }
+        .sentence.done {
+            border-left-color: var(--success);
+        }
+
+        .sentence-number {
+            font-weight: 600;
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .drop-zone {
+            display: inline-block;
+            min-width: 130px;
+            border-bottom: 2.5px dashed #a0aec0;
+            margin: 0 4px;
+            text-align: center;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 0 6px;
+            transition: all 0.25s;
+            background: #f7fafc;
+            border-radius: 4px;
+        }
+        .drop-zone.hover {
+            background: #ebf8ff;
+            border-color: var(--primary);
+        }
+        .drop-zone.correct {
+            color: var(--success);
+            border-bottom: 2.5px solid var(--success);
+            background: #f0fff4;
+        }
+        .drop-zone.wrong {
+            color: var(--error);
+            border-bottom: 2.5px solid var(--error);
+            background: #fff5f5;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .word-detail {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            background: #f0f7ff;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            animation: fadeSlide 0.4s ease;
+        }
+        .word-detail.show {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .word-detail .label {
+            font-weight: 600;
+            color: #2d3748;
+            display: inline-block;
+            min-width: 70px;
+        }
+        .word-detail .ipa {
+            color: #4a5568;
+            background: #e2e8f0;
+            padding: 0 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .word-detail .meaning {
+            color: #2b6cb0;
+            font-weight: 500;
+        }
+        .word-detail .synonyms {
+            color: #553c9a;
+        }
+        .word-detail .translation {
+            color: #2d3748;
+            font-style: italic;
+            background: #edf2f7;
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .word-detail .row {
+            margin-top: 4px;
+        }
+        .word-detail .row:first-child {
+            margin-top: 0;
+        }
+
+        .footer-space {
+            height: 40px;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d3748;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            font-size: 1rem;
+            z-index: 9999;
+            max-width: 90%;
+            text-align: center;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+        .toast-msg.success {
+            background: var(--success);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .sentence {
+                font-size: 0.95rem;
+                padding: 14px 16px;
+            }
+            .drop-zone {
+                min-width: 80px;
+                font-size: 0.9rem;
+            }
+            .word-detail {
+                font-size: 0.88rem;
+                padding: 12px 14px;
+            }
+            .tab-btn {
+                font-size: 0.75rem;
+                padding: 4px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Facebook Link -->
+    <div class="fb-link">
+        <a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook: nvtielts
+        </a>
+    </div>
+
+    <h1>📘 Từ vựng</h1>
+
+    <div class="tab-nav">
+        <button class="tab-btn active" data-tab="tab-b1-noun">B1 - Danh từ</button>
+        <button class="tab-btn" data-tab="tab-b1-verb">B1 - Động từ</button>
+        <button class="tab-btn" data-tab="tab-b1-adjadv">B1 - Tính/Trạng</button>
+        <button class="tab-btn" data-tab="tab-b2-noun">B2 - Danh từ</button>
+        <button class="tab-btn" data-tab="tab-b2-verb">B2 - Động từ</button>
+        <button class="tab-btn" data-tab="tab-b2-adjadv">B2 - Tính/Trạng</button>
+    </div>
+
+    <!-- ═══ B1 - DANH TỪ ═══ -->
+    <div id="tab-b1-noun" class="tab-content active">
+        <div class="level-badge b1">B1 – Danh từ</div>
+        <p class="subhead">Kéo <strong>danh từ</strong> phù hợp vào chỗ trống</p>
+        <div class="word-bank" id="bank-b1-noun"><div class="word-bank-label">🧩 DANH TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b1-noun">0</span> / 10</div>
+        <div class="quiz-container" id="quiz-b1-noun"></div>
+    </div>
+
+    <!-- ═══ B1 - ĐỘNG TỪ ═══ -->
+    <div id="tab-b1-verb" class="tab-content">
+        <div class="level-badge b1">B1 – Động từ</div>
+        <p class="subhead">Kéo <strong>động từ</strong> phù hợp vào chỗ trống</p>
+        <div class="word-bank" id="bank-b1-verb"><div class="word-bank-label">🧩 ĐỘNG TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b1-verb">0</span> / 9</div>
+        <div class="quiz-container" id="quiz-b1-verb"></div>
+    </div>
+
+    <!-- ═══ B1 - TÍNH TỪ / TRẠNG TỪ ═══ -->
+    <div id="tab-b1-adjadv" class="tab-content">
+        <div class="level-badge b1">B1 – Tính từ & Trạng từ</div>
+        <p class="subhead">Kéo <strong>tính từ hoặc trạng từ</strong> phù hợp vào chỗ trống</p>
+        <div class="word-bank" id="bank-b1-adjadv"><div class="word-bank-label">🧩 TÍNH TỪ / TRẠNG TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b1-adjadv">0</span> / 10</div>
+        <div class="quiz-container" id="quiz-b1-adjadv"></div>
+    </div>
+
+    <!-- ═══ B2 - DANH TỪ ═══ -->
+    <div id="tab-b2-noun" class="tab-content">
+        <div class="level-badge b2">B2 – Danh từ</div>
+        <p class="subhead">Kéo <strong>danh từ</strong> phù hợp vào chỗ trống (câu học thuật)</p>
+        <div class="word-bank" id="bank-b2-noun"><div class="word-bank-label">🧩 DANH TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b2-noun">0</span> / 10</div>
+        <div class="quiz-container" id="quiz-b2-noun"></div>
+    </div>
+
+    <!-- ═══ B2 - ĐỘNG TỪ ═══ -->
+    <div id="tab-b2-verb" class="tab-content">
+        <div class="level-badge b2">B2 – Động từ</div>
+        <p class="subhead">Kéo <strong>động từ</strong> phù hợp vào chỗ trống (câu học thuật)</p>
+        <div class="word-bank" id="bank-b2-verb"><div class="word-bank-label">🧩 ĐỘNG TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b2-verb">0</span> / 9</div>
+        <div class="quiz-container" id="quiz-b2-verb"></div>
+    </div>
+
+    <!-- ═══ B2 - TÍNH TỪ / TRẠNG TỪ ═══ -->
+    <div id="tab-b2-adjadv" class="tab-content">
+        <div class="level-badge b2">B2 – Tính từ & Trạng từ</div>
+        <p class="subhead">Kéo <strong>tính từ hoặc trạng từ</strong> phù hợp vào chỗ trống (câu học thuật)</p>
+        <div class="word-bank" id="bank-b2-adjadv"><div class="word-bank-label">🧩 TÍNH TỪ / TRẠNG TỪ</div></div>
+        <div class="score-board">⭐ Điểm: <span id="score-b2-adjadv">0</span> / 10</div>
+        <div class="quiz-container" id="quiz-b2-adjadv"></div>
+    </div>
+
+    <div class="footer-space"></div>
+
+    <audio id="snd-correct" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <audio id="snd-wrong" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="snd-win" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <script>
+        // ════════════════════════════════════════════════════════
+        // 1. DỮ LIỆU TỪ VỰNG CHO TỪNG LOẠI TỪ
+        // ════════════════════════════════════════════════════════
+
+        // ─── Danh từ ─── (10 từ)
+        const nounWords = [
+            { word: "regard", ipa: "/rɪˈɡɑːrd/", meaning: "sự quan tâm, sự coi trọng", synonyms: ["concern", "esteem"] },
+            { word: "criticism", ipa: "/ˈkrɪtɪsɪzəm/", meaning: "sự chỉ trích", synonyms: ["disapproval", "censure"] },
+            { word: "conservation", ipa: "/ˌkɒnsəˈveɪʃən/", meaning: "sự bảo tồn", synonyms: ["preservation", "protection"] },
+            { word: "staff", ipa: "/stæf/", meaning: "đội ngũ nhân viên", synonyms: ["personnel", "employees"] },
+            { word: "genetics", ipa: "/dʒəˈnɛtɪks/", meaning: "di truyền học", synonyms: ["heredity", "inheritance"] },
+            { word: "diversity", ipa: "/daɪˈvɜːrsɪti/", meaning: "sự đa dạng", synonyms: ["variety", "multiplicity"] },
+            { word: "population", ipa: "/ˌpɒpjʊˈleɪʃən/", meaning: "dân số, quần thể", synonyms: ["inhabitants", "residents"] },
+            { word: "release", ipa: "/rɪˈliːs/", meaning: "sự phóng thích, sự công bố", synonyms: ["liberation", "publication"] },
+            { word: "event", ipa: "/ɪˈvɛnt/", meaning: "sự kiện", synonyms: ["occurrence", "happening"] },
+            { word: "contribution", ipa: "/ˌkɒntrɪˈbjuːʃən/", meaning: "sự đóng góp", synonyms: ["donation", "input"] }
+        ];
+
+        // ─── Động từ ─── (9 từ - những từ có dạng động từ phổ biến)
+        const verbWords = [
+            { word: "regard", ipa: "/rɪˈɡɑːrd/", meaning: "coi như, xem như", synonyms: ["consider", "view"] },
+            { word: "criticize", ipa: "/ˈkrɪtɪsaɪz/", meaning: "chỉ trích", synonyms: ["censure", "condemn"] },
+            { word: "conserve", ipa: "/kənˈsɜːrv/", meaning: "bảo tồn", synonyms: ["preserve", "protect"] },
+            { word: "staff", ipa: "/stæf/", meaning: "cung cấp nhân sự", synonyms: ["man", "employ"] },
+            { word: "diversify", ipa: "/daɪˈvɜːrsɪfaɪ/", meaning: "đa dạng hóa", synonyms: ["vary", "expand"] },
+            { word: "populate", ipa: "/ˈpɒpjʊleɪt/", meaning: "cư trú, sinh sống", synonyms: ["inhabit", "settle"] },
+            { word: "release", ipa: "/rɪˈliːs/", meaning: "thả ra, công bố", synonyms: ["liberate", "publish"] },
+            { word: "contribute", ipa: "/kənˈtrɪbjuːt/", meaning: "đóng góp", synonyms: ["donate", "provide"] },
+            { word: "eventuate", ipa: "/ɪˈvɛntʃueɪt/", meaning: "xảy ra, dẫn đến", synonyms: ["result", "ensue"] }
+        ];
+
+        // ─── Tính từ & Trạng từ ─── (10 từ)
+        const adjadvWords = [
+            { word: "regardful", ipa: "/rɪˈɡɑːrdfəl/", meaning: "quan tâm, chú ý", synonyms: ["attentive", "mindful"] },
+            { word: "critical", ipa: "/ˈkrɪtɪkəl/", meaning: "chỉ trích, nghiêm trọng", synonyms: ["censorious", "crucial"] },
+            { word: "conservative", ipa: "/kənˈsɜːrvətɪv/", meaning: "bảo thủ", synonyms: ["traditional", "cautious"] },
+            { word: "staffed", ipa: "/stæft/", meaning: "được trang bị nhân sự", synonyms: ["manned", "employed"] },
+            { word: "genetic", ipa: "/dʒəˈnɛtɪk/", meaning: "thuộc di truyền", synonyms: ["hereditary", "inherited"] },
+            { word: "diverse", ipa: "/daɪˈvɜːrs/", meaning: "đa dạng", synonyms: ["varied", "assorted"] },
+            { word: "populated", ipa: "/ˈpɒpjʊleɪtɪd/", meaning: "có dân cư", synonyms: ["inhabited", "settled"] },
+            { word: "released", ipa: "/rɪˈliːst/", meaning: "được thả ra, được công bố", synonyms: ["liberated", "published"] },
+            { word: "eventual", ipa: "/ɪˈvɛntʃuəl/", meaning: "cuối cùng", synonyms: ["final", "ultimate"] },
+            { word: "contributory", ipa: "/kənˈtrɪbjʊtəri/", meaning: "góp phần", synonyms: ["contributive", "instrumental"] }
+        ];
+
+        // ════════════════════════════════════════════════════════
+        // 2. CÂU HỎI CHO TỪNG THẺ
+        // ════════════════════════════════════════════════════════
+
+        // ─── B1 - Danh từ ─── (10 câu)
+        const b1nounSent = [
+            "I have great [___] for my grandfather's wisdom.",
+            "His harsh [___] made her feel very sad.",
+            "We should all support the [___] of the environment.",
+            "The school [___] are very friendly and helpful.",
+            "The study of [___] helps us understand inheritance.",
+            "The city is known for its cultural [___].",
+            "The [___] of this city has grown rapidly.",
+            "The [___] of the new movie is scheduled for next week.",
+            "The festival is a major [___] in our town.",
+            "Everyone's [___] to the project is appreciated."
+        ];
+        const b1nounTrans = [
+            "Tôi rất coi trọng sự thông thái của ông tôi.",
+            "Sự chỉ trích gay gắt của anh ấy khiến cô ấy rất buồn.",
+            "Chúng ta nên ủng hộ việc bảo tồn môi trường.",
+            "Đội ngũ nhân viên của trường rất thân thiện và hữu ích.",
+            "Việc nghiên cứu di truyền học giúp chúng ta hiểu về sự thừa kế.",
+            "Thành phố này nổi tiếng với sự đa dạng văn hóa.",
+            "Dân số của thành phố này đã tăng nhanh chóng.",
+            "Việc phát hành bộ phim mới dự kiến vào tuần tới.",
+            "Lễ hội là một sự kiện lớn ở thị trấn của chúng tôi.",
+            "Sự đóng góp của mọi người cho dự án được trân trọng."
+        ];
+
+        // ─── B1 - Động từ ─── (9 câu)
+        const b1verbSent = [
+            "Most people [___] him as a great leader.",
+            "Please don't [___] my work without understanding it.",
+            "We must [___] our natural resources for future generations.",
+            "The hospital needs to [___] the emergency department.",
+            "The company wants to [___] its product range.",
+            "Birds [___] the island during the summer.",
+            "The company will [___] its new products next year.",
+            "We all want to [___] to the success of the team.",
+            "The plan may [___] in a positive outcome."
+        ];
+        const b1verbTrans = [
+            "Hầu hết mọi người coi ông ấy là một nhà lãnh đạo vĩ đại.",
+            "Xin đừng chỉ trích công việc của tôi mà không hiểu nó.",
+            "Chúng ta phải bảo tồn tài nguyên thiên nhiên cho các thế hệ tương lai.",
+            "Bệnh viện cần cung cấp nhân sự cho khoa cấp cứu.",
+            "Công ty muốn đa dạng hóa các dòng sản phẩm của mình.",
+            "Các loài chim cư trú trên đảo trong mùa hè.",
+            "Công ty sẽ công bố sản phẩm mới vào năm tới.",
+            "Tất cả chúng ta đều muốn đóng góp vào thành công của đội.",
+            "Kế hoạch có thể dẫn đến một kết quả tích cực."
+        ];
+
+        // ─── B1 - Tính từ & Trạng từ ─── (10 câu)
+        const b1adjadvSent = [
+            "She is very [___] of her children's feelings.",
+            "The teacher was very [___] of my essay.",
+            "My parents are quite [___] in their political views.",
+            "The office is well [___] with experienced people.",
+            "Eye color is determined by [___] factors.",
+            "The city has a [___] and multicultural population.",
+            "The island is sparsely [___] with only a few villages.",
+            "The new album will be [___] next month.",
+            "The [___] result was better than we expected.",
+            "His hard work was [___] to the team's success."
+        ];
+        const b1adjadvTrans = [
+            "Cô ấy rất quan tâm đến cảm xúc của con cái mình.",
+            "Giáo viên đã rất chỉ trích bài luận của tôi.",
+            "Bố mẹ tôi khá bảo thủ trong quan điểm chính trị.",
+            "Văn phòng được trang bị nhân sự giàu kinh nghiệm.",
+            "Màu mắt được xác định bởi các yếu tố di truyền.",
+            "Thành phố có dân số đa dạng và đa văn hóa.",
+            "Hòn đảo có dân cư thưa thớt với chỉ một vài ngôi làng.",
+            "Album mới sẽ được phát hành vào tháng tới.",
+            "Kết quả cuối cùng tốt hơn chúng tôi mong đợi.",
+            "Sự chăm chỉ của anh ấy đã góp phần vào thành công của đội."
+        ];
+
+        // ─── B2 - Danh từ ─── (10 câu, học thuật)
+        const b2nounSent = [
+            "The professor's work has earned international [___] in the field of linguistics.",
+            "The [___] of the government's policy came from multiple opposition parties.",
+            "The [___] of natural habitats is essential for maintaining biodiversity.",
+            "The hospital has a dedicated [___] of over 500 medical professionals.",
+            "Recent advances in [___] have opened up new possibilities for personalized medicine.",
+            "The cultural [___] of the region is reflected in its various traditions.",
+            "The rapid growth of the urban [___] has created significant challenges for infrastructure.",
+            "The official [___] of the report is expected to occur at the end of the quarter.",
+            "The historical [___] was commemorated with a special exhibition.",
+            "Her [___] to the success of the project was recognized with a special award."
+        ];
+        const b2nounTrans = [
+            "Công việc của giáo sư đã được quốc tế coi trọng trong lĩnh vực ngôn ngữ học.",
+            "Sự chỉ trích chính sách của chính phủ đến từ nhiều đảng đối lập.",
+            "Việc bảo tồn các môi trường sống tự nhiên là điều cần thiết để duy trì đa dạng sinh học.",
+            "Bệnh viện có đội ngũ nhân viên chuyên trách hơn 500 chuyên viên y tế.",
+            "Những tiến bộ gần đây trong di truyền học đã mở ra khả năng mới cho y học cá nhân hóa.",
+            "Sự đa dạng văn hóa của khu vực được phản ánh qua nhiều truyền thống khác nhau.",
+            "Sự tăng trưởng nhanh chóng của dân số đô thị đã tạo ra những thách thức đáng kể cho cơ sở hạ tầng.",
+            "Việc công bố chính thức báo cáo dự kiến sẽ diễn ra vào cuối quý.",
+            "Sự kiện lịch sử đã được kỷ niệm bằng một cuộc triển lãm đặc biệt.",
+            "Sự đóng góp của cô ấy vào thành công của dự án đã được công nhận bằng một giải thưởng đặc biệt."
+        ];
+
+        // ─── B2 - Động từ ─── (9 câu, học thuật)
+        const b2verbSent = [
+            "Many scholars [___] this text as the most significant work of the period.",
+            "The committee was quick to [___] the proposal for its lack of feasibility.",
+            "It is crucial to [___] natural resources for the benefit of future generations.",
+            "The organization aims to [___] its offices with highly qualified specialists.",
+            "The company plans to [___] its product portfolio to enter new markets.",
+            "Various species of migratory birds [___] the wetlands during the winter months.",
+            "The government will [___] the emergency funds to assist the affected communities.",
+            "All stakeholders are expected to [___] to the development of the new strategy.",
+            "The negotiations may [___] in a mutually beneficial agreement."
+        ];
+        const b2verbTrans = [
+            "Nhiều học giả coi văn bản này là tác phẩm quan trọng nhất của thời kỳ đó.",
+            "Ủy ban đã nhanh chóng chỉ trích đề xuất vì thiếu tính khả thi.",
+            "Điều quan trọng là bảo tồn tài nguyên thiên nhiên cho các thế hệ tương lai.",
+            "Tổ chức đặt mục tiêu cung cấp nhân sự cho các văn phòng của mình với các chuyên gia có trình độ cao.",
+            "Công ty có kế hoạch đa dạng hóa danh mục sản phẩm để thâm nhập các thị trường mới.",
+            "Nhiều loài chim di cư cư trú ở vùng đất ngập nước trong những tháng mùa đông.",
+            "Chính phủ sẽ giải ngân quỹ khẩn cấp để hỗ trợ các cộng đồng bị ảnh hưởng.",
+            "Tất cả các bên liên quan dự kiến sẽ đóng góp vào việc xây dựng chiến lược mới.",
+            "Các cuộc đàm phán có thể dẫn đến một thỏa thuận có lợi cho cả hai bên."
+        ];
+
+        // ─── B2 - Tính từ & Trạng từ ─── (10 câu, học thuật)
+        const b2adjadvSent = [
+            "The manager was [___] of the team's well-being and supported them throughout.",
+            "The reviewer was highly [___] of the author's arguments in the book.",
+            "The organization's [___] approach to change has slowed its progress.",
+            "The department is fully [___] with specialists in various fields.",
+            "The research highlights the [___] factors that contribute to the disease.",
+            "The country is home to a remarkably [___] range of ecosystems.",
+            "The region is densely [___] and requires significant infrastructure investment.",
+            "The detailed statistics will be [___] to the public next month.",
+            "The project's [___] success depends on the cooperation of all partners.",
+            "Several [___] factors led to the delay of the construction project."
+        ];
+        const b2adjadvTrans = [
+            "Người quản lý đã quan tâm đến sức khỏe của nhóm và ủng hộ họ trong suốt quá trình.",
+            "Người đánh giá rất chỉ trích các lập luận của tác giả trong cuốn sách.",
+            "Cách tiếp cận bảo thủ của tổ chức đối với sự thay đổi đã làm chậm tiến độ.",
+            "Bộ phận được trang bị đầy đủ các chuyên gia trong nhiều lĩnh vực khác nhau.",
+            "Nghiên cứu nhấn mạnh các yếu tố di truyền góp phần gây ra căn bệnh.",
+            "Quốc gia này là nơi có sự đa dạng đáng kinh ngạc về các hệ sinh thái.",
+            "Khu vực có dân cư đông đúc và đòi hỏi đầu tư cơ sở hạ tầng đáng kể.",
+            "Các số liệu thống kê chi tiết sẽ được công bố cho công chúng vào tháng tới.",
+            "Sự thành công cuối cùng của dự án phụ thuộc vào sự hợp tác của tất cả các đối tác.",
+            "Một số yếu tố góp phần đã dẫn đến việc trì hoãn dự án xây dựng."
+        ];
+
+        // ════════════════════════════════════════════════════════
+        // 3. HÀM KHỞI TẠO BÀI TẬP (dùng chung)
+        // ════════════════════════════════════════════════════════
+        function initExercise(words, sentences, translations, bankId, quizId, scoreId, prefix) {
+            let score = 0,
+                finished = 0,
+                total = words.length,
+                isComplete = false;
+            const bank = document.getElementById(bankId);
+            const quiz = document.getElementById(quizId);
+            const scoreDisplay = document.getElementById(scoreId);
+
+            // Cập nhật hiển thị tổng số câu
+            const scoreBoard = scoreDisplay.closest('.score-board');
+            if (scoreBoard) {
+                const text = scoreBoard.textContent;
+                const parts = text.split('/');
+                if (parts.length === 2) {
+                    scoreBoard.innerHTML = `⭐ Điểm: <span id="${scoreId}">0</span> / ${total}`;
+                }
+            }
+
+            // Word Bank (xáo trộn)
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            shuffled.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'word';
+                el.textContent = item.word;
+                el.draggable = true;
+                el.dataset.word = item.word;
+                el.id = `word-${prefix}-${item.word}`;
+                el.addEventListener('dragstart', dragStart);
+                bank.appendChild(el);
+            });
+
+            // Câu hỏi
+            words.forEach((item, idx) => {
+                const sentence = sentences[idx];
+                const translation = translations[idx];
+                const parts = sentence.split('[___]');
+                const div = document.createElement('div');
+                div.className = 'sentence';
+                div.dataset.index = idx;
+
+                const zone = document.createElement('span');
+                zone.className = 'drop-zone';
+                zone.textContent = '.......';
+                zone.dataset.answer = item.word;
+                zone.dataset.index = idx;
+
+                const frag = document.createDocumentFragment();
+                const numSpan = document.createElement('span');
+                numSpan.className = 'sentence-number';
+                numSpan.textContent = `${idx + 1}. `;
+                frag.appendChild(numSpan);
+                frag.appendChild(document.createTextNode(parts[0] + ' '));
+                frag.appendChild(zone);
+                frag.appendChild(document.createTextNode(' ' + parts[1]));
+
+                div.appendChild(frag);
+
+                // Chi tiết từ
+                const detail = document.createElement('div');
+                detail.className = 'word-detail';
+                detail.id = `detail-${prefix}-${idx}`;
+                detail.innerHTML = `
+                    <div class="row"><span class="label">📖 Nghĩa:</span> <span class="meaning">${item.meaning}</span></div>
+                    <div class="row"><span class="label">🔊 IPA:</span> <span class="ipa">${item.ipa}</span></div>
+                    <div class="row"><span class="label">🔗 Từ đồng nghĩa:</span> <span class="synonyms">${item.synonyms.join(' · ')}</span></div>
+                    <div class="row"><span class="label">🌐 Dịch câu:</span> <span class="translation">${translation}</span></div>
+                `;
+                div.appendChild(detail);
+                quiz.appendChild(div);
+            });
+
+            setupDropZones(quiz, prefix, () => {
+                score++;
+                finished++;
+                scoreDisplay.textContent = score;
+                if (finished === total && !isComplete) {
+                    isComplete = true;
+                    setTimeout(() => {
+                        document.getElementById('snd-win').play();
+                        const level = prefix.includes('b1') ? 'B1' : 'B2';
+                        const typeMap = {
+                            'b1-noun': 'Danh từ',
+                            'b1-verb': 'Động từ',
+                            'b1-adjadv': 'Tính/Trạng từ',
+                            'b2-noun': 'Danh từ',
+                            'b2-verb': 'Động từ',
+                            'b2-adjadv': 'Tính/Trạng từ'
+                        };
+                        showToast(`🎉 Hoàn thành ${level} – ${typeMap[prefix] || ''}!`, 'success');
+                    }, 500);
+                }
+            });
+
+            function dragStart(e) {
+                const word = e.target.dataset.word;
+                if (!word || e.target.classList.contains('used')) {
+                    e.preventDefault();
+                    return;
+                }
+                e.dataTransfer.setData('text', word);
+                e.dataTransfer.effectAllowed = 'move';
+            }
+
+            function setupDropZones(container, pfx, onCorrect) {
+                const zones = container.querySelectorAll('.drop-zone');
+                zones.forEach(zone => {
+                    zone.addEventListener('dragover', e => { e.preventDefault();
+                        zone.classList.add('hover'); });
+                    zone.addEventListener('dragenter', e => e.preventDefault());
+                    zone.addEventListener('dragleave', () => zone.classList.remove('hover'));
+                    zone.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        const z = this;
+                        if (!z.classList.contains('drop-zone')) return;
+                        const droppedWord = e.dataTransfer.getData('text');
+                        if (!droppedWord) return;
+                        const correct = z.dataset.answer;
+                        const idx = parseInt(z.dataset.index, 10);
+                        const sentenceDiv = z.closest('.sentence');
+                        if (z.classList.contains('correct')) return;
+                        z.classList.remove('hover');
+
+                        const wordEl = document.getElementById(`word-${pfx}-${droppedWord}`);
+                        if (!wordEl || wordEl.classList.contains('used')) return;
+                        z.textContent = droppedWord;
+
+                        if (droppedWord === correct) {
+                            z.className = 'drop-zone correct';
+                            wordEl.classList.add('used');
+                            wordEl.draggable = false;
+                            document.getElementById('snd-correct').play();
+                            const detail = document.getElementById(`detail-${pfx}-${idx}`);
+                            if (detail) detail.classList.add('show');
+                            sentenceDiv.classList.add('done');
+                            onCorrect();
+                        } else {
+                            z.classList.add('wrong');
+                            document.getElementById('snd-wrong').play();
+                            setTimeout(() => {
+                                z.classList.remove('wrong');
+                                z.textContent = '.......';
+                            }, 900);
+                        }
+                    });
+                });
+            }
+        }
+
+        function showToast(msg, type = '') {
+            const old = document.querySelector('.toast-msg');
+            if (old) old.remove();
+            const div = document.createElement('div');
+            div.className = `toast-msg ${type}`;
+            div.textContent = msg;
+            document.body.appendChild(div);
+            requestAnimationFrame(() => { div.style.opacity = '1'; });
+            setTimeout(() => {
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 400);
+            }, 5000);
+        }
+
+        // ════════════════════════════════════════════════════════
+        // 4. KHỞI CHẠY 6 THẺ
+        // ════════════════════════════════════════════════════════
+        initExercise(nounWords, b1nounSent, b1nounTrans,
+            'bank-b1-noun', 'quiz-b1-noun', 'score-b1-noun', 'b1-noun');
+
+        initExercise(verbWords, b1verbSent, b1verbTrans,
+            'bank-b1-verb', 'quiz-b1-verb', 'score-b1-verb', 'b1-verb');
+
+        initExercise(adjadvWords, b1adjadvSent, b1adjadvTrans,
+            'bank-b1-adjadv', 'quiz-b1-adjadv', 'score-b1-adjadv', 'b1-adjadv');
+
+        initExercise(nounWords, b2nounSent, b2nounTrans,
+            'bank-b2-noun', 'quiz-b2-noun', 'score-b2-noun', 'b2-noun');
+
+        initExercise(verbWords, b2verbSent, b2verbTrans,
+            'bank-b2-verb', 'quiz-b2-verb', 'score-b2-verb', 'b2-verb');
+
+        initExercise(adjadvWords, b2adjadvSent, b2adjadvTrans,
+            'bank-b2-adjadv', 'quiz-b2-adjadv', 'score-b2-adjadv', 'b2-adjadv');
+
+        // ─── Chuyển tab ───
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
